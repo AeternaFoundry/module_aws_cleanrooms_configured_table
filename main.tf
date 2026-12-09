@@ -13,5 +13,14 @@ resource "aws_cleanrooms_configured_table" "cleanrooms_configured_tables" {
     database_name = each.value.table_reference.database_name
     table_name    = each.value.table_reference.table_name
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
